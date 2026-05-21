@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>بنك أسئلة الجافا - م/ عبدالله جلال | Delta University</title>
+  <meta name="description" content="بنك الأسئلة التفاعلي لبرمجة جافا — م/ عبدالله جلال، جامعة الدلتا للعلوم والتكنولوجيا.">
+  <meta name="keywords" content="Java, برمجة جافا, بنك أسئلة جافا, جامعة الدلتا, عبدالله جلال">
+  <meta name="author" content="م/ عبدالله جلال">
+  <link rel="icon" type="image/svg+xml" href="https://apply.deltauniv.edu.eg/assets/images/logo/delta/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Sticky Top Navigation Bar ── -->
+  <nav class="top-bar">
+    <div class="top-bar-logo">
+      <img src="delta_logo.svg" alt="Delta University Logo" class="uni-logo"
+           onerror="this.src='https://apply.deltauniv.edu.eg/assets/images/logo/delta/logo.svg';">
+      <div class="top-bar-title">
+        <span class="bar-name inst-name">م/ عبدالله جلال</span>
+        <span class="bar-sub">Delta University · Java Bank</span>
+      </div>
+    </div>
+    <div class="top-bar-actions">
+      <div class="lang-selector">
+        <button class="lang-btn active" id="lang-ar">عربي</button>
+        <button class="lang-btn" id="lang-en">EN</button>
+      </div>
+      <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17"
+             viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Hero / Title Section ── -->
+  <section class="hero">
+    <div class="instructor-chip">
+      <span class="chip-dot"></span>
+      <span class="chip-text inst-prefix">إشراف وتدريس — <strong class="inst-name">م/ عبدالله جلال</strong></span>
+    </div>
+    <h1 class="main-title-section"><span class="h1-text">بنك الأسئلة التفاعلي لبرمجة جافا</span></h1>
+    <p class="hero-sub">أكثر من 200 سؤال وجواب مع التفسير العلمي المفصل باللغة العربية</p>
+  </section>
+
+  <!-- ── Live Stats ── -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" id="stat-total">0</div>
+      <div class="stat-lbl" id="lbl-total">عدد أسئلة القسم</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-answered">0</div>
+      <div class="stat-lbl" id="lbl-answered">المجاب عنها</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-correct">0</div>
+      <div class="stat-lbl" id="lbl-correct">الصحيحة</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-score">0%</div>
+      <div class="stat-lbl" id="lbl-score">الدقة</div>
+    </div>
+  </div>
+
+  <!-- ── Progress Bar ── -->
+  <div class="progress-strip">
+    <div class="prog-header">
+      <span id="progress-label">معدل الإنجاز العام</span>
+      <span id="progress-percent">0%</span>
+    </div>
+    <div class="prog-track">
+      <div class="prog-fill" id="progress-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- ── Mode Switcher ── -->
+  <div class="mode-bar">
+    <button class="mode-btn active" id="mode-quiz" data-mode="quiz">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      <span id="lbl-quiz">وضع الاختبار</span>
+    </button>
+    <button class="mode-btn" id="mode-study" data-mode="study">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+      </svg>
+      <span id="lbl-study">وضع الدراسة</span>
+    </button>
+  </div>
+
+  <!-- ── Search Box ── -->
+  <div class="search-block">
+    <div class="search-wrap">
+      <span class="s-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input type="text" id="search-input" class="search-input"
+             placeholder="ابحث برقم السؤال، نص السؤال، أو الإجابة...">
+    </div>
+  </div>
+
+  <!-- ── Category Filter Tabs ── -->
+  <div class="cats-wrap">
+    <div class="cats-scroll" id="category-tabs">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+
+  <!-- ── Question Cards ── -->
+  <main class="questions-container" id="questions-container">
+    <!-- Dynamic cards injected by JS -->
+  </main>
+
+  <!-- ── Pagination ── -->
+  <div class="pagination-controls" id="pagination-controls">
+    <button class="page-btn" id="prev-page" disabled>
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+      <span id="lbl-prev">السابق</span>
+    </button>
+    <span class="page-info" id="page-info">صفحة 1 من 1</span>
+    <button class="page-btn" id="next-page" disabled>
+      <span id="lbl-next">التالي</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p id="footer-copy">جميع الحقوق محفوظة © 2026 | م/ عبدالله جلال</p>
+    <p class="footer-uni" id="footer-uni">جامعة الدلتا للعلوم والتكنولوجيا - كلية الحاسبات والمعلومات</p>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top-btn" id="scroll-top" aria-label="الرجوع للأعلى">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="3"
+         stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <!-- Toast notification -->
+  <div class="toast-msg" id="toast-msg">تم نسخ الكود! ✔️</div>
+
+  <!-- Scripts -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
